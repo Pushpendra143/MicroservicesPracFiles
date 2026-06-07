@@ -1,0 +1,20 @@
+[
+  {
+    "fullname": "John Doe",
+    "age": 25,
+    "username": "johndoe",
+    "password": "password123"
+  },
+  {
+    "fullname": "Jane Smith",
+    "age": 30,
+    "username": "janesmith",
+    "password": "password456"
+  },
+  {
+    "fullname": "Mike Johnson",
+    "age": 28,
+    "username": "mikejohnson",
+    "password": "password789"
+  }
+]

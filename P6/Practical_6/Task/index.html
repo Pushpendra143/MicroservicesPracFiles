@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Entry Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+      width: 300px;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      background: teal;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    table {
+      border-collapse: collapse;
+      width: 80%;
+      margin-top: 20px;
+    }
+    table, th, td {
+      border: 1px solid #2a9d8f;
+      text-align: center;
+      padding: 10px;
+    }
+    th {
+      background: #2a9d8f;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h2>Customer Entry Form</h2>
+  <form id="customerForm">
+    <label>Order ID:</label>
+    <input type="number" id="order" required>
+    <label>Name:</label>
+    <input type="text" id="name" required>
+    <label>Address:</label>
+    <input type="text" id="address" required>
+    <label>Phone Number:</label>
+    <input type="text" id="phone" required>
+    <label>Age:</label>
+    <input type="number" id="age" required>
+    <button type="submit">Submit</button>
+  </form>
+
+  <h2>Customer Records</h2>
+  <table id="customerTable">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Name</th>
+        <th>Address</th>
+        <th>Phone</th>
+        <th>Age</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    // Submit Form
+    document.getElementById("customerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      fetch("/api/store", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: document.getElementById("order").value,
+          name: document.getElementById("name").value,
+          address: document.getElementById("address").value,
+          pn: document.getElementById("phone").value,   // ⚠️ must be "pn"
+          age: document.getElementById("age").value
+        })
+      })
+      .then(res => res.text())
+      .then(msg => {
+        alert(msg);
+        loadCustomers();
+      })
+      .catch(() => alert("Error submitting form!"));
+    });
+
+    // Fetch and display customers
+    function loadCustomers() {
+      fetch("/api/customers")
+        .then(res => res.json())
+        .then(data => {
+          let tbody = document.querySelector("#customerTable tbody");
+          tbody.innerHTML = "";
+          data.forEach(c => {
+            let row = `<tr>
+              <td>${c.order_id}</td>
+              <td>${c.name}</td>
+              <td>${c.address}</td>
+              <td>${c.phonenumber}</td>
+              <td>${c.age}</td>
+            </tr>`;
+            tbody.innerHTML += row;
+          });
+        });
+    }
+
+    // Load on page start
+    loadCustomers();
+  </script>
+</body>
+</html>

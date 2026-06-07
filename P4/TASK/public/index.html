@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+  <title>Employee Database</title>
+</head>
+<body>
+  <header>
+    <h1>Employee Database</h1>
+  </header>
+
+  <!-- Add new employee -->
+  <form action="/api/employees" method="POST">
+    <fieldset>
+      <h3>Add New Employee</h3>
+      <label>Name</label>
+      <input type="text" name="name" required><br><br>
+      <label>Designation</label>
+      <input type="text" name="designation" required><br><br>
+      <label>Email</label>
+      <input type="email" name="email" required><br><br>
+      <label>Phone No.</label>
+      <input type="text" name="phone" required><br><br>
+      <button type="reset">Reset</button>
+      <button type="submit">Submit</button>
+    </fieldset>
+  </form>
+
+  <!-- Get employee by name -->
+  <form action="/api/getByName" method="POST">
+    <fieldset>
+      <h3>View Employee by Name</h3>
+      <label>Name</label>
+      <input type="text" name="name" required><br><br>
+      <button type="reset">Reset</button>
+      <button type="submit">Submit</button>
+    </fieldset>
+  </form>
+
+  <!-- Update employee by Name -->
+  <form action="/api/updateByName" method="POST">
+    <fieldset>
+      <h3>Update Employee by Name</h3>
+      <label>Current Name</label>
+      <input type="text" name="currentName" required><br><br>
+      <label>New Name</label>
+      <input type="text" name="name"><br><br>
+      <label>New Designation</label>
+      <input type="text" name="designation"><br><br>
+      <label>New Email</label>
+      <input type="email" name="email"><br><br>
+      <label>New Phone No.</label>
+      <input type="text" name="phone"><br><br>
+      <button type="reset">Reset</button>
+      <button type="submit">Update</button>
+    </fieldset>
+  </form>
+
+  <!-- Delete employee by name -->
+  <form action="/api/deleteByName" method="POST">
+    <fieldset>
+      <h3>Delete Employee by Name</h3>
+      <label>Name</label>
+      <input type="text" name="name" required><br><br>
+      <button type="reset">Reset</button>
+      <button type="submit">Delete</button>
+    </fieldset>
+  </form>
+
+  <!-- Get all employees -->
+  <form action="/api/all" method="GET">
+    <fieldset>
+      <h3>Get All Employees</h3>
+      <button type="submit">Show All</button>
+    </fieldset>
+  </form>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* ...existing code... */
+body {
+    background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #4a148c;
+    margin: 0;
+    padding: 0;
+}
+
+.forms-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.form-card {
+    background: #fff;
+    border: 1.5px solid #ce93d8;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(156, 39, 176, 0.08);
+    padding: 32px 36px 28px 36px;
+    width: 370px;
+    margin-bottom: 32px;
+}
+
+h3 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    text-align: center;
+    background-color: #9c27b0;
+    color: #fff;
+    padding: 14px 0;
+    border-radius: 6px;
+    font-size: 1.3rem;
+    box-shadow: 0 1px 4px rgba(156, 39, 176, 0.10);
+}
+
+label {
+    font-weight: 500;
+    margin-bottom: 6px;
+    display: block;
+    color: #7b1fa2;
+}
+
+input, select, textarea {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 10px 12px;
+    border: 1px solid #ce93d8;
+    border-radius: 5px;
+    outline: none;
+    width: 100%;
+    margin-bottom: 18px;
+    transition: border-color 0.2s;
+    background: #f8f4fc;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #9c27b0;
+    background: #f3e5f5;
+}
+
+button {
+    background: #9c27b0;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 5px;
+    margin-right: 10px;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #7b1fa2;
+}
+
+footer {
+    margin-top: 48px;
+    text-align: center;
+    color: #666;
+    font-size: 1rem;
+    padding-bottom: 24px;
+}
+/* ...existing code... */

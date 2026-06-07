@@ -1,0 +1,19 @@
+{
+  "name": "user-management-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for User Management System",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "user-management",
+    "frontend",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

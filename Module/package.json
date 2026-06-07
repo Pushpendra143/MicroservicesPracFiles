@@ -1,0 +1,17 @@
+{
+  "name": "thakkarpushpendra",
+  "version": "2.1.1",
+  "description": "Module created by pushpendra for testing ",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "add",
+    "sub",
+    "divide",
+    "multi"
+  ],
+  "author": "Pushpendra Thakkar",
+  "license": "ISC"
+}

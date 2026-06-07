@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Eligibility Check</title>
+</head>
+<body>
+  <h2>Eligibility Checker</h2>
+
+  <label for="age">Enter your age:</label>
+  <input id="age" type="number" /><br /><br />
+
+  <label for="weight">Enter your weight:</label>
+  <input id="weight" type="number" /><br /><br />
+
+  <button id="checkBtn">Check Eligibility</button>
+
+  <p id="result"></p>
+
+  <script>
+    function checkEligibility(age, weight) {
+      if (age > 18 && weight > 40) {
+        return " Eligible ";
+      } else {
+        return " Not eligible";
+      }
+    }
+
+    document.getElementById('checkBtn').addEventListener('click', function () {
+      const ageInput = document.getElementById('age').value;
+      const weightInput = document.getElementById('weight').value;
+
+      const age = parseInt(ageInput, 10);
+      const weight = parseInt(weightInput, 10);
+
+      // simple validation
+      if (isNaN(age) || isNaN(weight)) {
+        document.getElementById('result').textContent = "Please enter valid numbers for age and weight.";
+        return;
+      }
+
+      const message = checkEligibility(age, weight);
+      document.getElementById('result').textContent = message;
+    });
+  </script>
+</body>
+</html>

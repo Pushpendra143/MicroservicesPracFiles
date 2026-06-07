@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1",
+    "name": "Pushpendra Thakkar",
+    "occupation": "B",
+    "password": "1234"
+  },
+  {
+    "id": "2",
+    "name": "Swayam Hirani",
+    "occupation": "IT",
+    "password": "1234"
+  }
+]

@@ -1,0 +1,11 @@
+show dbs
+use <databasename>    ////to create database
+db.books.insert({"name": "mybook1"})
+show collections;
+db.books.find()
+
+
+
+set path of mongodb in environment variables
+
+MongoDB/Server/4.0/bin
